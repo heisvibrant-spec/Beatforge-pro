@@ -27,10 +27,22 @@ function loadProject(){
     const r=new FileReader(); r.onload=ev=>{
       try{
         const d=JSON.parse(ev.target.result);
-        d.channels.forEach((ch,i)=>{if(CHANNELS[i])Object.assign(CHANNELS[i],ch);});
+        if(!Array.isArray(d.channels)||!d.channels.length) throw new Error('No channels');
+        const oldN=CHANNELS.length, n=d.channels.length;
+        CHANNELS.splice(0,oldN,...d.channels);
+        // per-channel mixer and FX slots, with the master slot kept last
+        [[S.mixFaders,()=>0.85],[S.mixPans,()=>0],[S.mixMutes,()=>false],[S.mixSolos,()=>false],[S.fxChains,()=>[]]].forEach(([arr,def])=>{
+          const master=arr.pop();
+          arr.length=Math.min(arr.length,n);
+          while(arr.length<n) arr.push(def());
+          arr.push(master);
+        });
         S.bpm=d.bpm||128; document.getElementById('bpmIn').value=S.bpm;
         S.patterns=d.patterns||S.patterns;
-        buildRack(); buildSeqGrid(); buildPatList(); drawPR(); notify('Loaded!');
+        S.plTracks=d.plTracks||S.plTracks;
+        S.activePat=S.patterns[d.activePat]?d.activePat:0;
+        S.selCh=0;
+        buildRack(); buildSeqGrid(); buildPatList(); buildMixer(); buildFXChain(n); buildPlaylist(); buildProjInfo(); drawPR(); notify('Loaded!');
       }catch(ex){notify('Invalid file');}
     }; r.readAsText(e.target.files[0]);
   }; inp.click();
