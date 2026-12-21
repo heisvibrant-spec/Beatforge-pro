@@ -1,0 +1,16 @@
+/* ── SEQ ── */
+#seq-area{border-top:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;flex-shrink:0}
+#seq-tb{height:24px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:5px;padding:0 8px}
+#seq-tb span{font-size:9px;color:var(--muted);letter-spacing:1px}
+#seq-grid{overflow-y:auto;padding:3px 6px;max-height:190px}
+.sq-row{display:flex;align-items:center;gap:2px;height:26px;margin-bottom:2px}
+.sq-lbl{width:68px;font-size:10px;font-weight:600;text-align:right;padding-right:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-shrink:0}
+.sq-wrap{display:flex;gap:2px;flex:1}
+.sq-s{flex:1;height:20px;border-radius:2px;cursor:pointer;transition:background .07s;border:1px solid transparent}
+.sq-s.off{background:var(--dim);border-color:var(--dim)}
+.sq-s.off:hover{background:var(--border2)}
+.sq-s.on{box-shadow:0 0 4px rgba(0,0,0,.5)}
+.sq-s.cur{outline:2px solid var(--accent2);outline-offset:1px}
+.sq-s.b4{border-left-color:rgba(255,255,255,.12)!important}
+.sq-vol{width:28px;flex-shrink:0}
+

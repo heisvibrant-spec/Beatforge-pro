@@ -1,0 +1,6 @@
+/* ── PATTERNS ── */
+.pat-item{display:flex;align-items:center;gap:5px;padding:5px 7px;cursor:pointer;border-radius:3px;border:1px solid transparent;font-size:10px;transition:all .1s;margin-bottom:2px}
+.pat-item:hover{background:var(--panel);border-color:var(--border)}
+.pat-item.active{background:var(--panel2);border-color:var(--accent)}
+.pat-dot{width:6px;height:6px;border-radius:50%}
+

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeatForge PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Barlow:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-topbar.css">
+<link rel="stylesheet" href="css/03-layout.css">
+<link rel="stylesheet" href="css/04-channel-rack.css">
+<link rel="stylesheet" href="css/05-browser.css">
+<link rel="stylesheet" href="css/06-patterns.css">
+<link rel="stylesheet" href="css/07-seq.css">
+<link rel="stylesheet" href="css/08-rec-bar.css">
+<link rel="stylesheet" href="css/09-playlist.css">
+<link rel="stylesheet" href="css/10-piano-roll.css">
+<link rel="stylesheet" href="css/11-mixer.css">
+<link rel="stylesheet" href="css/12-fx-chain.css">
+<link rel="stylesheet" href="css/13-synth-quick.css">
+<link rel="stylesheet" href="css/14-automation.css">
+<link rel="stylesheet" href="css/15-master.css">
+<link rel="stylesheet" href="css/16-synth-editor.css">
+<link rel="stylesheet" href="css/17-notify-ctx.css">
+
+<body>
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+<div class="ctx-m" id="ctx" style="display:none"></div>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="tb-logo">Beat<span>Forge</span> <span style="font-size:9px;color:var(--muted);font-weight:400">PRO</span></div>
+  <div class="tb-div"></div>
+  <div class="tb-transport">
+    <button class="tbtn" id="btnRew" title="Rewind [Enter]">⏮</button>
+    <button class="tbtn" id="btnStop" title="Stop">■</button>
+    <button class="tbtn" id="btnPlay" title="Play [Space]">▶</button>
+    <button class="tbtn" id="btnRec" title="Record">●</button>
+    <button class="tbtn" id="btnLoop" title="Loop" style="font-size:10px">⟳</button>
+  </div>
+  <div class="tb-div"></div>
+  <div class="bw"><label>BPM</label><input class="bpm-in" type="number" id="bpmIn" value="128" min="40" max="300"></div>
+  <div class="bw"><label>SIG</label><select id="sigSel"><option>4/4</option><option>3/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></div>
+  <div class="bw"><label>SNAP</label><select id="snapSel"><option value="1">1 Bar</option><option value="0.5" selected>1/2</option><option value="0.25">1/4</option><option value="0.125">1/8</option><option value="0.0625">1/16</option></select></div>
+  <div class="tb-div"></div>
+  <div class="tdisp" id="tDisp">1 : 1 : 000</div>
+  <div class="tb-div"></div>
+  <div class="tb-tabs">
+    <button class="tbtab active" data-main="rack">CHANNEL RACK</button>
+    <button class="tbtab" data-main="playlist">PLAYLIST</button>
+    <button class="tbtab" data-main="piano">PIANO ROLL</button>
+    <button class="tbtab" data-main="mixer">MIXER</button>
+    <button class="tbtab" data-main="auto">AUTOMATION</button>
+    <button class="tbtab" data-main="master">MASTER</button>
+  </div>
+  <div class="tb-right">
+    <div class="bw"><label>VOL</label><input type="range" id="mVol" min="0" max="1.2" step="0.01" value="0.85" style="width:60px"></div>
+    <div class="tb-div"></div>
+    <div class="cpu-m" id="cpuM">CPU: 2%</div>
+  </div>
+</div>
+
+<!-- WORKSPACE -->
+<div id="workspace">
+
+<!-- LEFT PANEL -->
+<div id="lpanel">
+  <div id="ltabs">
+    <button class="ltab active" data-lt="rack">RACK</button>
+    <button class="ltab" data-lt="browser">FILES</button>
+    <button class="ltab" data-lt="pats">PATS</button>
+  </div>
+
+  <!-- Channel list -->
+  <div class="tc active" id="lt-rack">
+    <div class="phdr"><h3>Channels</h3><button class="phdr-btn" id="btnAddCh">+</button></div>
+    <div id="ch-rack"></div>
+    <button class="cr-add" id="crAdd">+ Add Channel</button>
+  </div>
+
+  <!-- Browser -->
+  <div class="tc" id="lt-browser">
+    <div class="phdr"><h3>Sample Browser</h3></div>
+    <div style="flex:1;overflow-y:auto;padding:5px">
+      <input class="bsearch" placeholder="Search samples…" id="bsearch">
+      <div id="blist"></div>
+    </div>
+  </div>
+
+  <!-- Patterns -->
+  <div class="tc" id="lt-pats">
+    <div class="phdr"><h3>Patterns</h3><button class="phdr-btn" id="btnAddPat">+</button></div>
+    <div id="pat-list" style="flex:1;overflow-y:auto;padding:3px"></div>
+  </div>
+</div>
+
+<!-- CENTER -->
+<div id="center">
+
+  <!-- RACK TAB -->
+  <div class="tc active" id="main-rack" style="flex-direction:column">
+    <div id="seq-area">
+      <div id="seq-tb">
+        <span>BEAT SEQUENCER</span>
+        <div style="flex:1"></div>
+        <select id="seqSteps"><option value="16" selected>16 steps</option><option value="32">32 steps</option><option value="64">64 steps</option><option value="8">8 steps</option></select>
+        <button class="btn" id="btnSqClr">CLR</button>
+        <button class="btn" id="btnSqRnd">RND</button>
+        <button class="btn" id="btnSqCpy">CPY</button>
+        <button class="btn" id="btnSqPst">PST</button>
+      </div>
+      <div id="seq-grid"></div>
+    </div>
+    <div id="rec-bar">
+      <div class="rdot" id="rdot"></div>
+      <button class="btn" id="btnMicRec">● MIC</button>
+      <button class="btn" id="btnMicStop">■ STOP</button>
+      <button class="btn" id="btnMicPlay">▶ PLAY</button>
+      <button class="btn" id="btnMicDl" style="color:#e57373">DEL</button>
+      <canvas id="wvCvs"></canvas>
+      <div id="recSt" style="font-size:10px;color:var(--muted);white-space:nowrap;min-width:90px">No recording</div>
+    </div>
+  </div>
+
+  <!-- PLAYLIST TAB -->
+  <div class="tc" id="main-playlist">
+    <div id="pl-tb">
+      <button class="pltbtn active" id="plDraw">✏ DRAW</button>
+      <button class="pltbtn" id="plSel">⬚ SEL</button>
+      <button class="pltbtn" id="plErase">✕ ERASE</button>
+      <div style="flex:1"></div>
+      <button class="btn" id="btnAddPlTr">+ TRACK</button>
+      <label style="font-size:9px;color:var(--muted)">ZOOM</label>
+      <input type="range" id="plZoom" min="30" max="180" value="70" style="width:65px">
+    </div>
+    <div id="pl-wrap">
+      <div id="pl-hdrs">
+        <div style="height:20px;background:var(--panel);border-bottom:1px solid var(--border)"></div>
+        <div id="pl-th-list"></div>
+      </div>
+      <div id="pl-scroll">
+        <div id="pl-ruler-wrap"><canvas id="rulerCvs"></canvas></div>
+        <div style="position:relative">
+          <canvas id="plCvs"></canvas>
+          <div id="pl-ph"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIANO ROLL TAB -->
+  <div class="tc" id="main-piano">
+    <div id="pr-tb">
+      <button class="prtbtn active" id="prDraw">✏ DRAW</button>
+      <button class="prtbtn" id="prSel">⬚ SEL</button>
+      <button class="prtbtn" id="prErase">✕ ERASE</button>
+      <div style="flex:1"></div>
+      <label style="font-size:9px;color:var(--muted)">INST</label>
+      <select id="prInst"></select>
+      <label style="font-size:9px;color:var(--muted)">SNAP</label>
+      <select id="prSnap"><option value="0.25">1/4</option><option value="0.125" selected>1/8</option><option value="0.0625">1/16</option><option value="0.03125">1/32</option></select>
+      <button class="btn" id="btnPrClr">CLR</button>
+      <button class="btn" id="btnPrQ">QUANT</button>
+      <button class="btn" id="btnPrSel">SEL ALL</button>
+    </div>
+    <div id="pr-wrap">
+      <div id="pr-keys"></div>
+      <div id="pr-scroll">
+        <canvas id="prCvs"></canvas>
+      </div>
+    </div>
+    <div id="vel-area">
+      <div id="vel-keys">VEL</div>
+      <canvas id="velCvs"></canvas>
+    </div>
+  </div>
+
+  <!-- MIXER TAB -->
+  <div class="tc" id="main-mixer">
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div id="mix-scroll"></div>
+    </div>
+  </div>
+
+  <!-- AUTOMATION TAB -->
+  <div class="tc" id="main-auto">
+    <div id="auto-area">
+      <div id="auto-tb">
+        <span style="font-size:9px;color:var(--muted);letter-spacing:1px">AUTOMATION</span>
+        <div style="flex:1"></div>
+        <select id="autoParam">
+          <option>Master Volume</option><option>Master Pitch</option>
+          <option>Filter Cutoff</option><option>BPM</option>
+          <option>Reverb Mix</option><option>Delay Time</option>
+          <option>EQ Low</option><option>EQ High</option><option>Pan</option>
+        </select>
+        <button class="btn" id="btnAutoClr">CLR</button>
+        <button class="btn" id="btnAutoSmth">SMOOTH</button>
+        <button class="btn" id="btnAutoLin">LINEAR</button>
+      </div>
+      <div id="auto-split">
+        <div id="auto-list"></div>
+        <canvas id="autoCvs"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER TAB -->
+  <div class="tc" id="main-master">
+    <div id="master-area">
+      <div class="mb">
+        <h3>Parametric EQ</h3>
+        <canvas class="mbc" id="eqCvs" height="76"></canvas>
+        <div class="mknr" id="eqKnobs"></div>
+      </div>
+      <div class="mb">
+        <h3>Compressor</h3>
+        <canvas class="mbc" id="compCvs" height="76"></canvas>
+        <div class="mknr" id="compKnobs"></div>
+      </div>
+      <div class="mb">
+        <h3>Limiter</h3>
+        <div class="mknr" id="limKnobs"></div>
+        <div style="margin-top:4px">
+          <div style="font-size:8px;color:var(--muted);margin-bottom:3px">OUTPUT</div>
+          <div class="meter-bar"><div class="meter-fill" id="limM" style="width:65%"></div></div>
+          <div style="font-size:9px;font-family:var(--mono);color:var(--accent2);margin-top:3px" id="lufsV">-14.0 LUFS</div>
+        </div>
+      </div>
+      <div class="mb" style="flex:2;min-width:200px">
+        <h3>Spectrum Analyzer</h3>
+        <canvas class="mbc" id="specCvs" height="76"></canvas>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+          <label style="font-size:9px;color:var(--muted)">STEREO WIDTH</label>
+          <input type="range" id="swid" min="0" max="200" value="100" style="flex:1">
+          <span style="font-size:9px;font-family:var(--mono);color:var(--accent2)" id="swidV">100%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+          <label style="font-size:9px;color:var(--muted)">MASTER PITCH</label>
+          <input type="range" id="mpitch" min="-12" max="12" value="0" step="1" style="flex:1">
+          <span style="font-size:9px;font-family:var(--mono);color:var(--accent4)" id="mpitchV">0 st</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /center -->
+
+<!-- RIGHT PANEL -->
+<div id="rpanel">
+  <div id="rtabs">
+    <button class="rtab active" data-rt="fx">FX</button>
+    <button class="rtab" data-rt="synth">SYNTH</button>
+    <button class="rtab" data-rt="info">INFO</button>
+  </div>
+
+  <!-- FX -->
+  <div class="tc active" id="rt-fx">
+    <div class="phdr"><h3 id="fxTitle">FX — Master</h3></div>
+    <div id="fx-chain"></div>
+    <div style="padding:3px"><button class="fx-add" id="btnAddFx">+ Add Effect</button></div>
+  </div>
+
+  <!-- Synth quick -->
+  <div class="tc" id="rt-synth">
+    <div class="phdr"><h3 id="sqTitle">Synth — </h3></div>
+    <div id="synth-q"></div>
+  </div>
+
+  <!-- Info -->
+  <div class="tc" id="rt-info">
+    <div class="phdr"><h3>Project</h3></div>
+    <div id="proj-info" style="flex:1;overflow-y:auto;padding:8px;font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:5px"></div>
+  </div>
+</div>
+
+</div><!-- /workspace -->
+
+<!-- SYNTH EDITOR FLOATING -->
+<div id="synth-ed">
+  <div id="sed-hdr">
+    <h3 id="sedTitle">Synthesizer</h3>
+    <div id="stabs">
+      <button class="stab active" data-st="osc">OSC</button>
+      <button class="stab" data-st="env">ENV</button>
+      <button class="stab" data-st="lfo">LFO</button>
+      <button class="stab" data-st="arp">ARP</button>
+      <button class="stab" data-st="fx2">FX</button>
+    </div>
+    <button class="sed-close" id="sedClose">✕</button>
+  </div>
+  <div id="sed-body">
+    <div class="sp active" id="st-osc"></div>
+    <div class="sp" id="st-env"></div>
+    <div class="sp" id="st-lfo"></div>
+    <div class="sp" id="st-arp"></div>
+    <div class="sp" id="st-fx2"></div>
+  </div>
+</div>
+
+<script src="js/01-audio-engine.js"></script>
+<script src="js/02-data.js"></script>
+<script src="js/03-transport.js"></script>
+<script src="js/04-channel-rack.js"></script>
+<script src="js/05-step-sequencer.js"></script>
+<script src="js/06-piano-roll.js"></script>
+<script src="js/07-playlist.js"></script>
+<script src="js/08-mixer.js"></script>
+<script src="js/09-fx-chain.js"></script>
+<script src="js/10-synth-editor.js"></script>
+<script src="js/11-automation.js"></script>
+<script src="js/12-master-section.js"></script>
+<script src="js/13-sample-browser.js"></script>
+<script src="js/14-patterns.js"></script>
+<script src="js/15-recording.js"></script>
+<script src="js/16-project-info.js"></script>
+<script src="js/17-main-tabs.js"></script>
+<script src="js/18-context-menu.js"></script>
+<script src="js/19-keyboard.js"></script>
+<script src="js/20-notify.js"></script>
+<script src="js/21-init.js"></script>
+</body>
+</html>

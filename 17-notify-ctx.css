@@ -1,0 +1,7 @@
+/* ── NOTIFY / CTX ── */
+.notif{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#000;padding:6px 13px;border-radius:4px;font-size:11px;font-weight:700;z-index:9999;transform:translateY(50px);transition:transform .22s;pointer-events:none}
+.notif.show{transform:translateY(0)}
+.ctx-m{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:5px;z-index:9000;min-width:130px;padding:3px;box-shadow:0 8px 28px rgba(0,0,0,.7)}
+.ctx-i{padding:4px 11px;font-size:11px;cursor:pointer;border-radius:3px;transition:background .1s}
+.ctx-i:hover{background:var(--dim)}
+.ctx-sep{height:1px;background:var(--border);margin:2px 0}

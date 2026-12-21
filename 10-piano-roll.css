@@ -1,0 +1,13 @@
+/* ── PIANO ROLL ── */
+#pr-tb{height:26px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:5px;padding:0 8px;flex-shrink:0}
+.prtbtn{background:var(--panel2);border:1px solid var(--border);color:var(--muted);padding:2px 7px;font-size:10px;cursor:pointer;border-radius:3px;transition:all .1s;font-family:var(--font)}
+.prtbtn:hover{color:var(--text)}
+.prtbtn.active{background:var(--accent2);color:#000;border-color:var(--accent2)}
+#pr-wrap{flex:1;display:flex;overflow:hidden;min-height:0}
+#pr-keys{width:42px;flex-shrink:0;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--border)}
+#pr-scroll{flex:1;overflow:auto;position:relative}
+canvas#prCvs{display:block;cursor:crosshair}
+#vel-area{height:66px;border-top:1px solid var(--border);display:flex;flex-shrink:0}
+#vel-keys{width:42px;flex-shrink:0;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted);letter-spacing:1px}
+canvas#velCvs{flex:1;cursor:ns-resize;display:block}
+

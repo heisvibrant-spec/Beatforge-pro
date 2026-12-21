@@ -1,0 +1,21 @@
+/* ── LAYOUT ── */
+#workspace{flex:1;display:flex;overflow:hidden;min-height:0}
+#lpanel{width:195px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+#center{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#rpanel{width:210px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+
+.phdr{height:24px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 8px;gap:5px;flex-shrink:0}
+.phdr h3{font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;flex:1}
+.phdr-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:10px;padding:1px 4px;border-radius:2px;transition:all .1s;font-family:var(--font)}
+.phdr-btn:hover{color:var(--text);background:var(--dim)}
+
+/* Tab system */
+.tc{display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+.tc.active{display:flex}
+#ltabs{display:flex;border-bottom:1px solid var(--border);background:var(--panel);flex-shrink:0}
+.ltab{flex:1;background:none;border:none;color:var(--muted);padding:4px 0;font-size:9px;font-weight:700;letter-spacing:.6px;cursor:pointer;text-transform:uppercase;transition:all .1s;border-bottom:2px solid transparent}
+.ltab.active{color:var(--text);border-bottom-color:var(--accent)}
+#rtabs{display:flex;border-bottom:1px solid var(--border);background:var(--panel);flex-shrink:0}
+.rtab{flex:1;background:none;border:none;color:var(--muted);padding:4px 0;font-size:9px;font-weight:700;letter-spacing:.6px;cursor:pointer;text-transform:uppercase;transition:all .1s;border-bottom:2px solid transparent}
+.rtab.active{color:var(--text);border-bottom-color:var(--accent2)}
+

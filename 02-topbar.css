@@ -1,0 +1,22 @@
+/* ── TOPBAR ── */
+#topbar{height:42px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;flex-shrink:0;z-index:200;overflow:hidden}
+.tb-logo{padding:0 14px;font-weight:900;font-size:15px;color:var(--accent);letter-spacing:-0.5px;white-space:nowrap;flex-shrink:0}
+.tb-logo span{color:var(--accent2)}
+.tb-div{width:1px;height:26px;background:var(--border);margin:0 3px;flex-shrink:0}
+.tb-transport{display:flex;align-items:center;gap:2px;padding:0 6px;flex-shrink:0}
+.tbtn{background:var(--panel);border:1px solid var(--border);color:var(--muted);width:28px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;border-radius:3px;transition:all .12s;flex-shrink:0}
+.tbtn:hover{border-color:var(--border2);color:var(--text)}
+.tbtn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.tbtn.rec-on{background:#c62828;color:#fff;border-color:#c62828}
+.bw{display:flex;align-items:center;gap:4px;padding:0 6px;flex-shrink:0}
+.bw label{font-size:9px;color:var(--muted);letter-spacing:.8px}
+.bpm-in{background:var(--panel);border:1px solid var(--border);color:var(--accent4);width:46px;text-align:center;padding:2px 3px;font-family:var(--mono);font-size:12px;font-weight:600;border-radius:3px}
+.bpm-in:focus{outline:none;border-color:var(--accent4)}
+.tdisp{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent2);background:var(--panel);border:1px solid var(--border);padding:3px 9px;border-radius:3px;min-width:88px;text-align:center;letter-spacing:1px;flex-shrink:0}
+.tb-tabs{display:flex;gap:1px;padding:0 6px;margin-left:auto;flex-shrink:0}
+.tbtab{background:none;border:1px solid transparent;color:var(--muted);padding:3px 10px;cursor:pointer;font-family:var(--font);font-size:10px;font-weight:700;border-radius:3px;letter-spacing:.4px;transition:all .1s;white-space:nowrap}
+.tbtab:hover{color:var(--text);background:var(--panel)}
+.tbtab.active{background:var(--panel2);border-color:var(--border2);color:var(--text)}
+.tb-right{display:flex;align-items:center;gap:5px;padding:0 10px;flex-shrink:0}
+.cpu-m{font-size:9px;color:var(--muted);font-family:var(--mono)}
+

@@ -1,0 +1,29 @@
+/* ── MIXER ── */
+#mix-scroll{flex:1;overflow-x:auto;overflow-y:hidden;display:flex;padding:8px;gap:3px;background:var(--bg);align-items:flex-end}
+.mch{background:var(--surface);border:1px solid var(--border);border-radius:5px;width:68px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:7px 5px;gap:4px;cursor:pointer;transition:border-color .1s}
+.mch:hover{border-color:var(--border2)}
+.mch.sel{border-color:var(--accent)}
+.mch.mst{border-color:rgba(255,107,53,.5);width:76px}
+.mch-nm{font-size:9px;font-weight:700;letter-spacing:.3px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.mch-btns{display:flex;gap:2px}
+.mchb{background:var(--dim);border:none;color:var(--muted);width:13px;height:13px;font-size:7px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:700;transition:all .1s}
+.mchb:hover{color:var(--text)}
+.mchb.m-on{background:var(--accent4);color:#000}
+.mchb.s-on{background:var(--accent3);color:#000}
+.mchb.r-on{background:#c62828;color:#fff}
+.mfd-wrap{position:relative;height:100px;display:flex;align-items:center;gap:3px}
+.mfd{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;height:90px;width:3px;background:var(--dim);border-radius:2px;outline:none;cursor:pointer}
+.mfd::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:7px;background:var(--text);border-radius:2px;cursor:pointer;margin-left:-7.5px}
+.mfd.mst-fd::-webkit-slider-thumb{background:var(--accent)}
+.mvu{width:5px;height:90px;background:var(--dim);border-radius:2px;overflow:hidden;display:flex;flex-direction:column-reverse}
+.mvu-f{width:100%;border-radius:2px;transition:height .04s}
+.db-rd{font-size:8px;font-family:var(--mono);color:var(--muted);text-align:center}
+.pan-w{display:flex;flex-direction:column;align-items:center;gap:1px}
+.pan-lbl{font-size:7px;color:var(--muted)}
+canvas.pkn{cursor:ew-resize}
+.snd-area{width:100%;border-top:1px solid var(--border);padding-top:4px;margin-top:2px;display:flex;flex-direction:column;gap:2px}
+.snd-row{display:flex;align-items:center;gap:3px}
+.snd-lbl{font-size:7px;color:var(--muted);width:18px}
+.snd-sl{flex:1;height:3px;-webkit-appearance:none;appearance:none;background:var(--dim);border-radius:2px;outline:none;cursor:pointer}
+.snd-sl::-webkit-slider-thumb{-webkit-appearance:none;width:7px;height:7px;background:var(--accent5);border-radius:50%;cursor:pointer}
+

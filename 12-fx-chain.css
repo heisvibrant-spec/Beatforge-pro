@@ -1,0 +1,18 @@
+/* ── FX CHAIN ── */
+#fx-chain{flex:1;overflow-y:auto;padding:3px}
+.fxs{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin-bottom:3px;overflow:hidden;transition:border-color .1s}
+.fxs.on{border-color:var(--accent2)}
+.fxs-h{display:flex;align-items:center;gap:5px;padding:4px 7px;cursor:pointer}
+.fxs-h:hover{background:rgba(255,255,255,.03)}
+.fx-led{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:none;cursor:pointer;flex-shrink:0;transition:all .1s}
+.fx-led.on{background:var(--accent2);border-color:var(--accent2)}
+.fx-nm{font-size:10px;font-weight:600;flex:1}
+.fxs-b{padding:7px;border-top:1px solid var(--border);display:none;flex-wrap:wrap;gap:5px}
+.fxs.open .fxs-b{display:flex}
+.fx-p{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fx-pl{font-size:8px;color:var(--muted)}
+.fx-pv{font-size:8px;font-family:var(--mono);color:var(--accent2)}
+canvas.fxkn{cursor:pointer}
+.fx-add{width:100%;height:22px;background:none;border:1px dashed var(--dim);color:var(--muted);cursor:pointer;font-size:10px;font-family:var(--font);border-radius:3px;transition:all .1s}
+.fx-add:hover{border-color:var(--accent2);color:var(--accent2)}
+
